@@ -14,4 +14,5 @@ npm run dev
 ## Status
 
 - [x] Faza 1: szkielet, ciemny motyw, zegar UTC (Zulu), nawigacja do 4 modułów
-- [ ] Faza 2: interaktywna mapa taktyczna
+- [x] Faza 2: interaktywna mapa taktyczna
+- [ ] Faza 3: rysowanie i pomiary
