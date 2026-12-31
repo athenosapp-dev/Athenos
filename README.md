@@ -18,4 +18,4 @@ npm run dev
 - [x] Faza 3: rysowanie, pomiary, okręgi zasięgu
 - [x] Faza 4: planowanie operacji (OPORD, fazy, zadania, eksport)
 - [x] Faza 5: raporty SITREP / SALUTE / MEDEVAC
-- [ ] Faza 6: baza wiedzy i samouczki
+- [x] Faza 6: baza wiedzy, karty i samouczek
