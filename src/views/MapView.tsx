@@ -3,6 +3,7 @@ import 'leaflet/dist/leaflet.css'
 import { Copy, List, MapPinPlus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, isDrawings, type Drawing, type Point } from '../drawings'
+import { useSupportLayer } from '../features/support/useSupportLayer'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { formatLatLng, toMgrs } from '../map/coords'
 import { unitIcon } from '../map/icons'
@@ -51,6 +52,7 @@ export default function MapView() {
   const [points, setPoints] = useState<Point[]>([])
   const [tab, setTab] = useState<'units' | 'drawings'>('units')
   useDrawingLayer(leaflet, drawings, units)
+  useSupportLayer(leaflet)
 
   const selectTool = (next: Tool) => {
     setTool(next)

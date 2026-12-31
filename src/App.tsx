@@ -4,6 +4,7 @@ import TopBar from './components/TopBar'
 import AcademyView from './features/academy/AcademyView'
 import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
+import SupportView from './features/support/SupportView'
 import { MODULES } from './modules'
 import MapView from './views/MapView'
 
@@ -30,6 +31,8 @@ export default function App() {
             <OperationsView />
           ) : module.id === 'reports' ? (
             <ReportsView />
+          ) : module.id === 'support' ? (
+            <SupportView />
           ) : (
             <AcademyView />
           )}

@@ -1,6 +1,6 @@
-import { BookOpen, ClipboardList, Map, Radio, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardList, LifeBuoy, Map, Radio, type LucideIcon } from 'lucide-react'
 
-export type ModuleId = 'map' | 'operations' | 'reports' | 'knowledge'
+export type ModuleId = 'map' | 'operations' | 'reports' | 'support' | 'knowledge'
 
 export interface AppModule {
   id: ModuleId
@@ -31,6 +31,13 @@ export const MODULES: AppModule[] = [
     icon: Radio,
     description: 'Raportowanie SITREP / SALUTE',
     planned: ['Formularz SALUTE', 'Priorytety i wiarygodność źródła', 'Eksport TXT/JSON'],
+  },
+  {
+    id: 'support',
+    label: 'Wsparcie',
+    icon: LifeBuoy,
+    description: 'Wezwania wsparcia',
+    planned: [],
   },
   {
     id: 'knowledge',
