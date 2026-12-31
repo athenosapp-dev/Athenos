@@ -17,4 +17,5 @@ npm run dev
 - [x] Faza 2: interaktywna mapa taktyczna
 - [x] Faza 3: rysowanie, pomiary, okręgi zasięgu
 - [x] Faza 4: planowanie operacji (OPORD, fazy, zadania, eksport)
-- [ ] Faza 5: raporty SITREP / SALUTE
+- [x] Faza 5: raporty SITREP / SALUTE / MEDEVAC
+- [ ] Faza 6: baza wiedzy i samouczki
