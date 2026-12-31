@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import MapView from './MapView'
 import StatusBar from './StatusBar'
 import { modules } from './modules'
 
@@ -30,10 +31,16 @@ export default function App() {
             </a>
           ))}
         </nav>
-        <main className="flex-1 overflow-auto p-6">
-          <h1 className="text-2xl font-semibold">{active.label}</h1>
-          <p className="mt-2 text-muted">{active.scope}</p>
-          <p className="mt-4 text-amber">W budowie ({active.phase}).</p>
+        <main className="min-h-0 flex-1 overflow-auto">
+          {active.id === 'mapa' ? (
+            <MapView />
+          ) : (
+            <div className="p-6">
+              <h1 className="text-2xl font-semibold">{active.label}</h1>
+              <p className="mt-2 text-muted">{active.scope}</p>
+              <p className="mt-4 text-amber">W budowie ({active.phase}).</p>
+            </div>
+          )}
         </main>
       </div>
     </div>
