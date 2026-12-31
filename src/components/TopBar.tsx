@@ -1,0 +1,26 @@
+import { useEffect, useState } from 'react'
+
+const pad = (n: number) => String(n).padStart(2, '0')
+
+export default function TopBar() {
+  const [now, setNow] = useState(() => new Date())
+
+  useEffect(() => {
+    const timer = setInterval(() => setNow(new Date()), 1000)
+    return () => clearInterval(timer)
+  }, [])
+
+  const time = `${pad(now.getUTCHours())}:${pad(now.getUTCMinutes())}:${pad(now.getUTCSeconds())}`
+
+  return (
+    <header className="flex h-14 shrink-0 items-center justify-between border-b border-navy bg-panel px-4">
+      <span className="text-lg font-bold tracking-[0.3em]">ATHENOS</span>
+      <time dateTime={now.toISOString()} className="font-mono tabular-nums">
+        <span className="mr-3 hidden text-sm text-slate-400 sm:inline">
+          {now.toISOString().slice(0, 10)}
+        </span>
+        <span className="text-lg text-warning">{time}Z</span>
+      </time>
+    </header>
+  )
+}

@@ -1,0 +1,42 @@
+import { BookOpen, ClipboardList, Map, Radio, type LucideIcon } from 'lucide-react'
+
+export type ModuleId = 'map' | 'operations' | 'reports' | 'knowledge'
+
+export interface AppModule {
+  id: ModuleId
+  label: string
+  icon: LucideIcon
+  description: string
+  planned: string[]
+}
+
+export const MODULES: AppModule[] = [
+  {
+    id: 'map',
+    label: 'Mapa',
+    icon: Map,
+    description: 'Mapa taktyczna (COP)',
+    planned: ['Warstwy mapy', 'Współrzędne Lat/Lon i MGRS', 'Znaczniki jednostek'],
+  },
+  {
+    id: 'operations',
+    label: 'Operacje',
+    icon: ClipboardList,
+    description: 'Planowanie operacji',
+    planned: ['Rozkaz OPORD (5 punktów)', 'Fazy i oś czasu', 'Checklisty zadań'],
+  },
+  {
+    id: 'reports',
+    label: 'Raporty',
+    icon: Radio,
+    description: 'Raportowanie SITREP / SALUTE',
+    planned: ['Formularz SALUTE', 'Priorytety i wiarygodność źródła', 'Eksport TXT/JSON'],
+  },
+  {
+    id: 'knowledge',
+    label: 'Wiedza',
+    icon: BookOpen,
+    description: 'Wiedza i samouczki',
+    planned: ['Alfabet NATO', 'MEDEVAC 9-LINE', 'Poradniki'],
+  },
+]

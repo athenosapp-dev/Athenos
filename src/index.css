@@ -1,0 +1,22 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-base: #0f141a;
+  --color-panel: #161e27;
+  --color-navy: #1b365d;
+  --color-friendly: #3b9eff;
+  --color-hostile: #e5484d;
+  --color-warning: #c08a2e;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  background: var(--color-base);
+  color: #d7dee7;
+  color-scheme: dark;
+}
