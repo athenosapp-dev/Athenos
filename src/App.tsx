@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import Sidebar from './components/Sidebar'
 import TopBar from './components/TopBar'
+import OperationsView from './features/operations/OperationsView'
 import { MODULES } from './modules'
 import MapView from './views/MapView'
 import Placeholder from './views/Placeholder'
@@ -24,6 +25,8 @@ export default function App() {
         <main className="min-w-0 flex-1 overflow-auto">
           {module.id === 'map' ? (
             <MapView />
+          ) : module.id === 'operations' ? (
+            <OperationsView />
           ) : (
             <div className="p-4 md:p-6">
               <Placeholder module={module} />
