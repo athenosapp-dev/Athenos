@@ -15,4 +15,5 @@ npm run dev
 
 - [x] Faza 1: szkielet, ciemny motyw, zegar UTC (Zulu), nawigacja do 4 modułów
 - [x] Faza 2: interaktywna mapa taktyczna
-- [ ] Faza 3: rysowanie i pomiary
+- [x] Faza 3: rysowanie, pomiary, okręgi zasięgu
+- [ ] Faza 4: planowanie operacji (OPORD)
