@@ -1,0 +1,16 @@
+@import "tailwindcss";
+
+@theme {
+  --color-base: #0f141a;
+  --color-panel: #161e27;
+  --color-steel: #1b365d;
+  --color-blue-force: #4da3ff;
+  --color-red-force: #e5484d;
+  --color-amber: #c08a2e;
+  --color-ink: #e6edf3;
+  --color-muted: #93a1b0;
+}
+
+:root { color-scheme: dark; }
+body { @apply bg-base text-ink antialiased; }
+:focus-visible { outline: 2px solid var(--color-blue-force); outline-offset: 2px; }
