@@ -12,6 +12,7 @@ import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
 import SoldiersView from './features/soldierStatus/SoldiersView'
 import SupportView from './features/support/SupportView'
+import SyncPanel from './features/sync/SyncPanel'
 import { MODULES } from './modules'
 import MapView from './views/MapView'
 
@@ -44,7 +45,10 @@ export default function App() {
           ) : module.id === 'engineering' ? (
             <FortificationsView />
           ) : module.id === 'data' ? (
-            <DataView />
+            <>
+              <DataView />
+              <SyncPanel />
+            </>
           ) : module.id === 'soldiers' ? (
             <SoldiersView />
           ) : module.id === 'logistics' ? (
