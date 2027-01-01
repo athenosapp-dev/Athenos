@@ -5,6 +5,7 @@ import AcademyView from './features/academy/AcademyView'
 import CommsView from './features/comms/CommsView'
 import DataView from './features/data/DataView'
 import FortificationsView from './features/fortifications/FortificationsView'
+import ForecastPanel from './features/logistics/ForecastPanel'
 import LogisticsView from './features/logistics/LogisticsView'
 import MetAstroView from './features/metAstro/MetAstroView'
 import WindCompass from './features/metAstro/WindCompass'
@@ -56,7 +57,10 @@ export default function App() {
               <EvacPanel />
             </>
           ) : module.id === 'logistics' ? (
-            <LogisticsView />
+            <>
+              <LogisticsView />
+              <ForecastPanel />
+            </>
           ) : module.id === 'weather' ? (
             <MetAstroView />
           ) : module.id === 'comms' ? (
