@@ -17,6 +17,7 @@ import SupportView from './features/support/SupportView'
 import SyncPanel from './features/sync/SyncPanel'
 import SettingsView, { type Side } from './features/settings/SettingsView'
 import StartScreen from './features/start/StartScreen'
+import WatchLog from './features/watchLog/WatchLog'
 import { MIN_LEVEL, MODULES } from './modules'
 import { getSession, ROLES, type Session } from './store'
 import MapView from './views/MapView'
@@ -59,7 +60,10 @@ function Shell({ session }: { session: Session }) {
           ) : module.id === 'operations' ? (
             <OperationsView />
           ) : module.id === 'reports' ? (
-            <ReportsView />
+            <>
+              <ReportsView />
+              <WatchLog />
+            </>
           ) : module.id === 'support' ? (
             <SupportView />
           ) : module.id === 'engineering' ? (
