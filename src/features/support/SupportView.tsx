@@ -1,18 +1,37 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
 import { toMgrs } from '../../map/coords'
 import LocationPicker from '../reports/LocationPicker'
 import { FIELDS, isRequests, KINDS, missing, STATUSES, toRadio, type SupportRequest } from './model'
 
 type Kind = keyof typeof KINDS
+
+interface Prefill {
+  lat: number
+  lng: number
+  fields: Record<string, string>
+}
+
+// Zapotrzebowanie przekazane z modułu logistyki
+function readPrefill(): Prefill | null {
+  try {
+    const value = JSON.parse(sessionStorage.getItem('athenos_resupply_prefill') ?? 'null')
+    return value && Number.isFinite(value.lat) && Number.isFinite(value.lng) && value.fields ? value : null
+  } catch {
+    return null
+  }
+}
 const field = 'mt-1 w-full min-w-0 rounded border border-navy bg-base p-2 text-sm'
 const button = 'rounded border border-navy px-3 py-2 text-sm'
 
 export default function SupportView() {
   const [requests, setRequests] = useLocalStorage<SupportRequest[]>('athenos_support_v1', [], isRequests)
-  const [kind, setKind] = useState<Kind>('medevac')
-  const [fields, setFields] = useState<Record<string, string>>({})
-  const [at, setAt] = useState<{ lat: number; lng: number } | null>(null)
+  const [prefill] = useState(readPrefill)
+  const [kind, setKind] = useState<Kind>(prefill ? 'resupply' : 'medevac')
+  const [fields, setFields] = useState<Record<string, string>>(prefill?.fields ?? {})
+  const [at, setAt] = useState<{ lat: number; lng: number } | null>(prefill ? { lat: prefill.lat, lng: prefill.lng } : null)
+
+  useEffect(() => sessionStorage.removeItem('athenos_resupply_prefill'), [])
   const [errors, setErrors] = useState<string[]>([])
   const [toast, setToast] = useState('')
   const draft = { kind, fields, mgrs: at ? toMgrs(at.lat, at.lng) : '', createdAt: new Date().toISOString() }
@@ -67,7 +86,7 @@ export default function SupportView() {
       </div>
       <p className="text-sm">{kind === 'medevac' ? '1. ' : ''}Wskaż lokalizację na mapie: <span className="font-mono">{draft.mgrs || '-'}</span></p>
       {/* key czyści znacznik po zmianie typu lub zapisie */}
-      <LocationPicker key={`${kind}-${requests.length}`} lat={null} lng={null} onPick={(lat, lng) => setAt({ lat, lng })} />
+      <LocationPicker key={`${kind}-${requests.length}`} lat={at?.lat ?? null} lng={at?.lng ?? null} onPick={(lat, lng) => setAt({ lat, lng })} />
       <pre className="rounded border border-navy bg-panel p-3 text-xs whitespace-pre-wrap">{toRadio(draft)}</pre>
       {errors.length > 0 && <p role="alert" className="text-sm text-hostile">Uzupełnij: {errors.join(', ')}</p>}
       <div className="flex flex-wrap gap-2">

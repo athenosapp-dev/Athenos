@@ -4,6 +4,9 @@ import TopBar from './components/TopBar'
 import AcademyView from './features/academy/AcademyView'
 import DataView from './features/data/DataView'
 import FortificationsView from './features/fortifications/FortificationsView'
+import LogisticsView from './features/logistics/LogisticsView'
+import MetAstroView from './features/metAstro/MetAstroView'
+import WindCompass from './features/metAstro/WindCompass'
 import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
 import SoldiersView from './features/soldierStatus/SoldiersView'
@@ -27,7 +30,8 @@ export default function App() {
       <TopBar />
       <div className="flex min-h-0 flex-1">
         <Sidebar active={module.id} />
-        <main className="min-w-0 flex-1 overflow-auto">
+        <main className="relative min-w-0 flex-1 overflow-auto">
+          {module.id === 'map' && <WindCompass />}
           {module.id === 'map' ? (
             <MapView />
           ) : module.id === 'operations' ? (
@@ -42,6 +46,10 @@ export default function App() {
             <DataView />
           ) : module.id === 'soldiers' ? (
             <SoldiersView />
+          ) : module.id === 'logistics' ? (
+            <LogisticsView />
+          ) : module.id === 'weather' ? (
+            <MetAstroView />
           ) : (
             <AcademyView />
           )}
