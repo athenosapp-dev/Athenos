@@ -22,3 +22,20 @@ npm run dev
 - [x] Faza 7: wsparcie (MEDEVAC, QRF, zaopatrzenie; bez CFF i CAS)
 - [x] Faza 8: kalkulator okopów z trawersami (bez stanowisk ogniowych)
 - [x] Faza 11: tryb red-light, starzenie danych, alerty stref zakazanych
+- [x] Faza 12: odtwarzanie, eksport GeoJSON/KML/CoT, backup (bez grafu powiązań)
+
+## Build produkcyjny
+
+```bash
+npm run build
+npm run preview
+```
+
+## Struktura
+
+- `src/views` – mapa i jej panele
+- `src/map` – współrzędne, symbole, geometria
+- `src/features` – moduły (operacje, raporty, wsparcie, okopy, wiedza, odtwarzanie, dane)
+- `src/utils` – eksport, import i backup
+
+Dane są przechowywane lokalnie w przeglądarce (`localStorage`), bez szyfrowania.

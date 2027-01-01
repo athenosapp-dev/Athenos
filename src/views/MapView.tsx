@@ -3,6 +3,8 @@ import 'leaflet/dist/leaflet.css'
 import { Copy, List, MapPinPlus } from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, isDrawings, type Drawing, type Point } from '../drawings'
+import { useHistoryRecorder } from '../features/playback/history'
+import Playback from '../features/playback/Playback'
 import { useSupportLayer } from '../features/support/useSupportLayer'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { findConflicts } from '../map/conflicts'
@@ -56,6 +58,7 @@ export default function MapView() {
   const [tab, setTab] = useState<'units' | 'drawings'>('units')
   useDrawingLayer(leaflet, drawings, units)
   useSupportLayer(leaflet)
+  useHistoryRecorder(units)
   const conflicts = findConflicts(units, drawings)
   const { redLight } = useThemeMode()
   const [minute, setMinute] = useState(0)
@@ -252,6 +255,7 @@ export default function MapView() {
             ))}
           </div>
         )}
+        <Playback map={leaflet} liveLayer={layer} />
         <MapToolbar tool={tool} options={options} units={units} pointCount={points.length} onTool={selectTool} onOptions={changeOptions} onUndo={() => setPoints((all) => all.slice(0, -1))} onFinish={finish} />
         {tool === 'measure' && <MeasureTool map={leaflet} points={points} onClear={() => setPoints([])} />}
         <div className="absolute right-2 bottom-6 z-[1000] flex items-center gap-2 rounded border border-navy bg-panel/95 p-2 font-mono text-xs">
