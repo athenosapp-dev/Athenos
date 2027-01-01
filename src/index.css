@@ -20,3 +20,30 @@ body {
   color: #d7dee7;
   color-scheme: dark;
 }
+
+/* Tryb nocny: filtr na całej stronie obejmuje też mapę */
+html.redlight {
+  filter: grayscale(1) sepia(1) hue-rotate(-50deg) saturate(5) brightness(0.6);
+}
+
+html.redlight button,
+html.redlight select,
+html.redlight input:not([type='checkbox']) {
+  min-height: 48px;
+  min-width: 48px;
+}
+
+.unit-stale {
+  outline: 2px dashed #e2e8f0;
+}
+
+.unit-aging::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #eab308;
+}

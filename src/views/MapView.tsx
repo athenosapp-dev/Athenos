@@ -5,9 +5,12 @@ import { useEffect, useRef, useState } from 'react'
 import { CATEGORIES, isDrawings, type Drawing, type Point } from '../drawings'
 import { useSupportLayer } from '../features/support/useSupportLayer'
 import { useLocalStorage } from '../hooks/useLocalStorage'
+import { findConflicts } from '../map/conflicts'
 import { formatLatLng, toMgrs } from '../map/coords'
+import { applyDecay } from '../map/decay'
 import { unitIcon } from '../map/icons'
 import { useDrawingLayer } from '../map/useDrawingLayer'
+import { useThemeMode } from '../ThemeModeContext'
 import { AFFILIATIONS, UNIT_TYPES, type UnitMarker } from '../types'
 import DrawingsPanel from './DrawingsPanel'
 import MapToolbar, { type Tool, type ToolOptions } from './MapToolbar'
@@ -53,6 +56,19 @@ export default function MapView() {
   const [tab, setTab] = useState<'units' | 'drawings'>('units')
   useDrawingLayer(leaflet, drawings, units)
   useSupportLayer(leaflet)
+  const conflicts = findConflicts(units, drawings)
+  const { redLight } = useThemeMode()
+  const [minute, setMinute] = useState(0)
+
+  useEffect(() => {
+    const timer = setInterval(() => setMinute((m) => m + 1), 60_000)
+    return () => clearInterval(timer)
+  }, [])
+
+  // W trybie nocnym panel boczny zwija się; przycisk listy nadal go otwiera
+  useEffect(() => {
+    if (redLight) setPanelOpen(false)
+  }, [redLight])
 
   const selectTool = (next: Tool) => {
     setTool(next)
@@ -191,9 +207,14 @@ export default function MapView() {
           setUnits((all) => all.map((u) => (u.id === unit.id ? { ...u, ...moved } : u)))
           setEditing((current) => (current?.id === unit.id ? { ...current, ...moved } : current))
         })
+      if (unit.affiliation === 'hostile') {
+        applyDecay(marker, unit, () =>
+          setUnits((all) => all.map((u) => (u.id === unit.id ? { ...u, lastUpdated: new Date().toISOString() } : u))),
+        )
+      }
       marker.addTo(layer.current!)
     })
-  }, [units, setUnits])
+  }, [units, setUnits, minute])
 
   const save = (unit: UnitMarker) => {
     setUnits((all) => (all.some((u) => u.id === unit.id) ? all.map((u) => (u.id === unit.id ? unit : u)) : [...all, unit]))
@@ -223,6 +244,14 @@ export default function MapView() {
             <List size={20} />
           </button>
         </div>
+        {conflicts.length > 0 && (
+          <div role="alert" className="absolute top-28 left-14 z-[1000] max-w-xs rounded border-2 border-hostile bg-panel p-2 text-sm text-warning">
+            <b>Konflikt stref</b>
+            {conflicts.map((c, i) => (
+              <div key={i}>{c}</div>
+            ))}
+          </div>
+        )}
         <MapToolbar tool={tool} options={options} units={units} pointCount={points.length} onTool={selectTool} onOptions={changeOptions} onUndo={() => setPoints((all) => all.slice(0, -1))} onFinish={finish} />
         {tool === 'measure' && <MeasureTool map={leaflet} points={points} onClear={() => setPoints([])} />}
         <div className="absolute right-2 bottom-6 z-[1000] flex items-center gap-2 rounded border border-navy bg-panel/95 p-2 font-mono text-xs">

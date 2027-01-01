@@ -21,3 +21,4 @@ npm run dev
 - [x] Faza 6: baza wiedzy, karty i samouczek
 - [x] Faza 7: wsparcie (MEDEVAC, QRF, zaopatrzenie; bez CFF i CAS)
 - [x] Faza 8: kalkulator okopów z trawersami (bez stanowisk ogniowych)
+- [x] Faza 11: tryb red-light, starzenie danych, alerty stref zakazanych
