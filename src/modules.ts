@@ -1,6 +1,6 @@
-import { BookOpen, ClipboardList, Database, LifeBuoy, Map, Radio, Shovel, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardList, Database, HeartPulse, LifeBuoy, Map, Radio, Shovel, type LucideIcon } from 'lucide-react'
 
-export type ModuleId = 'map' | 'operations' | 'reports' | 'support' | 'engineering' | 'knowledge' | 'data'
+export type ModuleId = 'map' | 'operations' | 'reports' | 'support' | 'engineering' | 'knowledge' | 'data' | 'soldiers'
 
 export interface AppModule {
   id: ModuleId
@@ -44,6 +44,13 @@ export const MODULES: AppModule[] = [
     label: 'Okopy',
     icon: Shovel,
     description: 'Inżynieria polowa',
+    planned: [],
+  },
+  {
+    id: 'soldiers',
+    label: 'Żołnierze',
+    icon: HeartPulse,
+    description: 'Stan medyczny i ekwipunek',
     planned: [],
   },
   {

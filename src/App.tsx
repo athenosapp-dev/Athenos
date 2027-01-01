@@ -6,6 +6,7 @@ import DataView from './features/data/DataView'
 import FortificationsView from './features/fortifications/FortificationsView'
 import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
+import SoldiersView from './features/soldierStatus/SoldiersView'
 import SupportView from './features/support/SupportView'
 import { MODULES } from './modules'
 import MapView from './views/MapView'
@@ -39,6 +40,8 @@ export default function App() {
             <FortificationsView />
           ) : module.id === 'data' ? (
             <DataView />
+          ) : module.id === 'soldiers' ? (
+            <SoldiersView />
           ) : (
             <AcademyView />
           )}

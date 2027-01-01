@@ -23,6 +23,7 @@ npm run dev
 - [x] Faza 8: kalkulator okopów z trawersami (bez stanowisk ogniowych)
 - [x] Faza 11: tryb red-light, starzenie danych, alerty stref zakazanych
 - [x] Faza 12: odtwarzanie, eksport GeoJSON/KML/CoT, backup (bez grafu powiązań)
+- [x] Faza 13: karta rannego, tablica medyka, ekwipunek
 
 ## Build produkcyjny
 
@@ -35,7 +36,7 @@ npm run preview
 
 - `src/views` – mapa i jej panele
 - `src/map` – współrzędne, symbole, geometria
-- `src/features` – moduły (operacje, raporty, wsparcie, okopy, wiedza, odtwarzanie, dane)
+- `src/features` – moduły (operacje, raporty, wsparcie, okopy, wiedza, odtwarzanie, dane, żołnierze)
 - `src/utils` – eksport, import i backup
 
 Dane są przechowywane lokalnie w przeglądarce (`localStorage`), bez szyfrowania.
