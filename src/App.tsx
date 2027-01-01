@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import Sidebar from './components/Sidebar'
 import TopBar from './components/TopBar'
 import AcademyView from './features/academy/AcademyView'
+import FortificationsView from './features/fortifications/FortificationsView'
 import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
 import SupportView from './features/support/SupportView'
@@ -33,6 +34,8 @@ export default function App() {
             <ReportsView />
           ) : module.id === 'support' ? (
             <SupportView />
+          ) : module.id === 'engineering' ? (
+            <FortificationsView />
           ) : (
             <AcademyView />
           )}
