@@ -26,6 +26,7 @@ npm run dev
 - [x] Faza 13: karta rannego, tablica medyka, ekwipunek
 - [x] Faza 14: logistyka, pogoda i astronomia
 - [x] Faza 15 (częściowo): ewidencja pól minowych, UXO i przejść (bez kalkulatora CBRN)
+- [x] Faza 16 (częściowo): sieci radiowe, zakłócenia, korytarze dronów i ROZ (bez sektorów ognia)
 - [x] Testy obliczeń (`npm test`) i szyfrowanie backupu (AES-GCM)
 
 ## Build produkcyjny

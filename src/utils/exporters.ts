@@ -75,7 +75,7 @@ export function fromGeoJSON(text: string) {
     if (!points.length || points.some((x) => !x)) return skipped++
     const valid = points as Point[]
 
-    if (g.type === 'Point' && p.category !== 'ring') {
+    if (g.type === 'Point' && CATEGORIES[p.category as Category]?.kind !== 'ring') {
       const [lat, lng] = valid[0]
       units.push({
         id, name, lat, lng, mgrs: toMgrs(lat, lng),
@@ -95,6 +95,8 @@ export function fromGeoJSON(text: string) {
         unitId: typeof p.unitId === 'string' ? p.unitId : undefined,
         width: Number(p.width) || undefined,
         marking: typeof p.marking === 'string' ? p.marking : undefined,
+        minAlt: Number.isFinite(p.minAlt) ? p.minAlt : undefined,
+        maxAlt: Number.isFinite(p.maxAlt) ? p.maxAlt : undefined,
       }
       if (isDrawings([drawing])) drawings.push(drawing)
       else skipped++

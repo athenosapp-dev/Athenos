@@ -32,7 +32,7 @@ const TOOLS = [
 const box = 'rounded border border-navy bg-panel px-2 py-1 text-sm'
 
 export default function MapToolbar({ tool, options, units, pointCount, onTool, onOptions, onUndo, onFinish }: Props) {
-  const categories = Object.entries(CATEGORIES).filter(([, c]) => c.kind === tool)
+  const categories = Object.entries(CATEGORIES).filter(([, c]) => c.kind === tool && tool !== 'ring')
 
   return (
     <div className="absolute top-16 left-14 right-14 z-[1000] flex flex-wrap items-center gap-2">

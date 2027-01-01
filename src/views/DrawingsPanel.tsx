@@ -27,6 +27,16 @@ export default function DrawingsPanel({ drawings, onChange, onDelete }: Props) {
                 <option key={id} value={id}>{c.label}</option>
               ))}
             </select>
+            {(d.category === 'uav' || d.category === 'roz') && (
+              <div className="flex gap-1">
+                {(['minAlt', 'maxAlt'] as const).map((key) => (
+                  <input key={key} className={field} type="number" min={0} aria-label={key === 'minAlt' ? 'Pułap min. (m AGL)' : 'Pułap maks. (m AGL)'} placeholder={key === 'minAlt' ? 'min m AGL' : 'maks. m AGL'} value={d[key] ?? ''} onChange={(e) => onChange({ ...d, [key]: e.target.value ? Math.max(0, Number(e.target.value)) : undefined })} />
+                ))}
+              </div>
+            )}
+            {d.category === 'uav' && (
+              <input className={field} type="number" min={0} aria-label="Szerokość korytarza w metrach" placeholder="Szerokość korytarza (m)" value={d.width ?? ''} onChange={(e) => onChange({ ...d, width: e.target.value ? Math.max(0, Number(e.target.value)) : undefined })} />
+            )}
             {d.category === 'corridor' && (
               <>
                 <input className={field} type="number" min={0} aria-label="Szerokość przejścia w metrach" placeholder="Szerokość (m)" value={d.width ?? ''} onChange={(e) => onChange({ ...d, width: e.target.value ? Math.max(0, Number(e.target.value)) : undefined })} />

@@ -1,5 +1,6 @@
 import { HAZARDS, type Drawing, type Point } from '../drawings'
 import type { UnitMarker } from '../types'
+import { findAirspaceConflicts } from './airspace'
 
 function inside([lat, lng]: Point, polygon: Point[]) {
   let result = false
@@ -12,11 +13,13 @@ function inside([lat, lng]: Point, polygon: Point[]) {
 }
 
 // Sprawdza też ukryte strefy: ukrycie rysunku nie znosi zakazu
-export const findConflicts = (units: UnitMarker[], drawings: Drawing[]) =>
-  drawings
+export const findConflicts = (units: UnitMarker[], drawings: Drawing[]) => [
+  ...findAirspaceConflicts(drawings),
+  ...drawings
     .filter((d) => HAZARDS.includes(d.category) && d.points.length > 2)
     .flatMap((zone) =>
       units
         .filter((u) => u.affiliation === 'friendly' && inside([u.lat, u.lng], zone.points))
         .map((u) => `${u.name} w strefie: ${zone.name}`),
-    )
+    ),
+]
