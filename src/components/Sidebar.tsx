@@ -1,9 +1,9 @@
-import { MODULES, type ModuleId } from '../modules'
+import type { AppModule, ModuleId } from '../modules'
 
-export default function Sidebar({ active }: { active: ModuleId }) {
+export default function Sidebar({ modules, active, side }: { modules: AppModule[]; active: ModuleId; side: 'left' | 'right' }) {
   return (
-    <nav aria-label="Moduły" className="flex w-20 shrink-0 flex-col gap-1 overflow-y-auto border-r border-navy bg-panel p-2 md:w-52">
-      {MODULES.map(({ id, label, icon: Icon }) => (
+    <nav aria-label="Moduły" className={`flex w-20 shrink-0 flex-col gap-1 overflow-y-auto border-navy bg-panel p-2 md:w-52 ${side === 'right' ? 'order-last border-l' : 'border-r'}`}>
+      {modules.map(({ id, label, icon: Icon }) => (
         <a
           key={id}
           href={`#${id}`}

@@ -11,6 +11,7 @@ export const CATEGORIES = {
   corridor: { label: 'Bezpieczne przejście', kind: 'line', color: '#FFFFFF', dash: '3 8', fill: 0 },
   uav: { label: 'Korytarz drona', kind: 'line', color: '#22D3EE', dash: '10 4', fill: 0 },
   roz: { label: 'Strefa ROZ / ACA', kind: 'polygon', color: '#22D3EE', dash: '4 8', fill: 0.15 },
+  trench: { label: 'Okop', kind: 'line', color: '#C2A878', dash: '', fill: 0 },
   axis: { label: 'Oś natarcia', kind: 'arrow', color: '#3B82F6', dash: '', fill: 0 },
   ring: { label: 'Okrąg zasięgu', kind: 'ring', color: '#C08A2E', dash: '6 6', fill: 0.05 },
   jamming: { label: 'Zakłócenia', kind: 'ring', color: '#D946EF', dash: '4 4', fill: 0.2 },

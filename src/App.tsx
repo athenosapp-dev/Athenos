@@ -15,13 +15,31 @@ import EvacPanel from './features/soldierStatus/EvacPanel'
 import SoldiersView from './features/soldierStatus/SoldiersView'
 import SupportView from './features/support/SupportView'
 import SyncPanel from './features/sync/SyncPanel'
-import { MODULES } from './modules'
+import SettingsView, { type Side } from './features/settings/SettingsView'
+import StartScreen from './features/start/StartScreen'
+import { MIN_LEVEL, MODULES } from './modules'
+import { getSession, ROLES, type Session } from './store'
 import MapView from './views/MapView'
 
-const fromHash = () => MODULES.find((m) => `#${m.id}` === location.hash) ?? MODULES[0]
+const available = (session: Session) =>
+  MODULES.filter((m) => session.mode === 'live' || MIN_LEVEL[m.id] <= ROLES[session.role].level)
+
+const readSide = (): Side => (localStorage.getItem('athenos_side_v1') === 'right' ? 'right' : 'left')
 
 export default function App() {
+  const [session, setSession] = useState(getSession)
+  return session ? <Shell session={session} /> : <StartScreen onStart={setSession} />
+}
+
+function Shell({ session }: { session: Session }) {
+  const modules = available(session)
+  const fromHash = () => modules.find((m) => `#${m.id}` === location.hash) ?? modules[0]
   const [module, setModule] = useState(fromHash)
+  const [side, setSide] = useState(readSide)
+
+  useEffect(() => {
+    localStorage.setItem('athenos_side_v1', side)
+  }, [side])
 
   useEffect(() => {
     const onChange = () => setModule(fromHash())
@@ -31,9 +49,9 @@ export default function App() {
 
   return (
     <div className="flex h-full flex-col">
-      <TopBar />
+      <TopBar demo={session.mode === 'demo' ? ROLES[session.role].label : null} />
       <div className="flex min-h-0 flex-1">
-        <Sidebar active={module.id} />
+        <Sidebar modules={modules} active={module.id} side={side} />
         <main className="relative min-w-0 flex-1 overflow-auto">
           {module.id === 'map' && <WindCompass />}
           {module.id === 'map' ? (
@@ -65,6 +83,8 @@ export default function App() {
             <MetAstroView />
           ) : module.id === 'comms' ? (
             <CommsView />
+          ) : module.id === 'settings' ? (
+            <SettingsView session={session} side={side} onSide={setSide} />
           ) : (
             <AcademyView />
           )}

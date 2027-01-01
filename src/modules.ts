@@ -1,6 +1,6 @@
-import { BookOpen, ClipboardList, CloudSun, Database, HeartPulse, LifeBuoy, Map, Package, Radio, RadioTower, Shovel, type LucideIcon } from 'lucide-react'
+import { BookOpen, ClipboardList, CloudSun, Database, HeartPulse, LifeBuoy, Map, Package, Radio, RadioTower, Shovel, Settings, type LucideIcon } from 'lucide-react'
 
-export type ModuleId = 'map' | 'operations' | 'reports' | 'support' | 'engineering' | 'knowledge' | 'data' | 'soldiers' | 'logistics' | 'weather' | 'comms'
+export type ModuleId = 'map' | 'operations' | 'reports' | 'support' | 'engineering' | 'knowledge' | 'data' | 'soldiers' | 'logistics' | 'weather' | 'comms' | 'settings'
 
 export interface AppModule {
   id: ModuleId
@@ -88,4 +88,17 @@ export const MODULES: AppModule[] = [
     description: 'Eksport i backup',
     planned: [],
   },
+  {
+    id: 'settings',
+    label: 'Ustawienia',
+    icon: Settings,
+    description: 'Ustawienia aplikacji',
+    planned: [],
+  },
 ]
+
+// Najniższy poziom roli w demo, który widzi moduł
+export const MIN_LEVEL: Record<ModuleId, number> = {
+  map: 1, support: 1, soldiers: 1, weather: 1, comms: 1, knowledge: 1, settings: 1,
+  reports: 2, engineering: 2, operations: 3, logistics: 3, data: 4,
+}

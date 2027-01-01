@@ -3,7 +3,7 @@ import { useThemeMode } from '../ThemeModeContext'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-export default function TopBar() {
+export default function TopBar({ demo }: { demo: string | null }) {
   const [now, setNow] = useState(() => new Date())
 
   const { redLight, toggle } = useThemeMode()
@@ -19,7 +19,8 @@ export default function TopBar() {
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-navy bg-panel px-4">
       <span className="flex items-center gap-2 text-lg font-bold tracking-[0.3em]">
         <img src="logo.svg" alt="" className="h-9 w-9" />
-        ATHENOS
+        <span className="hidden sm:inline">ATHENOS</span>
+        {demo && <a href="#settings" title={demo} className="rounded bg-warning px-2 text-xs text-black">DEMO</a>}
       </span>
       <button type="button" onClick={toggle} aria-pressed={redLight} className={`rounded border border-navy px-3 py-1 text-xs font-bold ${redLight ? 'bg-warning text-black' : ''}`}>
         RED-LIGHT
