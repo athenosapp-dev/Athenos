@@ -9,6 +9,7 @@ import { useSupportLayer } from '../features/support/useSupportLayer'
 import { useLocalStorage } from '../hooks/useLocalStorage'
 import { findConflicts } from '../map/conflicts'
 import { formatLatLng, toMgrs } from '../map/coords'
+import { darkTiles } from '../map/darkTiles'
 import { applyDecay } from '../map/decay'
 import { unitIcon } from '../map/icons'
 import { useDrawingLayer } from '../map/useDrawingLayer'
@@ -142,7 +143,7 @@ export default function MapView() {
 
   useEffect(() => {
     const instance = L.map(container.current!).setView([52, 19], 6)
-    const dark = tiles('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', '&copy; OpenStreetMap &copy; CARTO', 19)
+    const dark = darkTiles()
     const topo = tiles('https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png', '&copy; OpenStreetMap, SRTM &copy; OpenTopoMap (CC-BY-SA)', 17)
     const satellite = tiles('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', 'Tiles &copy; Esri', 18)
     dark.addTo(instance)

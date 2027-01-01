@@ -1,6 +1,7 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef } from 'react'
+import { darkTiles } from '../../map/darkTiles'
 
 interface Props {
   lat: number | null
@@ -14,7 +15,7 @@ export default function LocationPicker({ lat, lng, onPick }: Props) {
   useEffect(() => {
     const valid = lat !== null && lng !== null && Math.abs(lat) <= 90 && Math.abs(lng) <= 180
     const map = L.map(container.current!).setView(valid ? [lat, lng] : [52, 19], valid ? 12 : 5)
-    L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; OpenStreetMap &copy; CARTO' }).addTo(map)
+    darkTiles().addTo(map)
     const marker = L.circleMarker(valid ? [lat, lng] : [0, 0], { color: '#C08A2E' })
     if (valid) marker.addTo(map)
     map.on('click', (e) => {
