@@ -17,7 +17,10 @@ export default function TopBar() {
 
   return (
     <header className="flex h-14 shrink-0 items-center justify-between border-b border-navy bg-panel px-4">
-      <span className="text-lg font-bold tracking-[0.3em]">ATHENOS</span>
+      <span className="flex items-center gap-2 text-lg font-bold tracking-[0.3em]">
+        <img src="logo.svg" alt="" className="h-9 w-9" />
+        ATHENOS
+      </span>
       <button type="button" onClick={toggle} aria-pressed={redLight} className={`rounded border border-navy px-3 py-1 text-xs font-bold ${redLight ? 'bg-warning text-black' : ''}`}>
         RED-LIGHT
       </button>
