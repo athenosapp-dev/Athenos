@@ -27,6 +27,12 @@ export default function DrawingsPanel({ drawings, onChange, onDelete }: Props) {
                 <option key={id} value={id}>{c.label}</option>
               ))}
             </select>
+            {d.category === 'corridor' && (
+              <>
+                <input className={field} type="number" min={0} aria-label="Szerokość przejścia w metrach" placeholder="Szerokość (m)" value={d.width ?? ''} onChange={(e) => onChange({ ...d, width: e.target.value ? Math.max(0, Number(e.target.value)) : undefined })} />
+                <input className={field} aria-label="Oznaczenie w terenie" placeholder="Oznaczenie w terenie" value={d.marking ?? ''} onChange={(e) => onChange({ ...d, marking: e.target.value })} />
+              </>
+            )}
             <div className="flex items-center gap-2">
               <input type="color" aria-label="Kolor" value={d.color} onChange={(e) => onChange({ ...d, color: e.target.value })} />
               <button type="button" className="ml-auto p-1" aria-label={d.visible ? 'Ukryj' : 'Pokaż'} onClick={() => onChange({ ...d, visible: !d.visible })}>

@@ -93,6 +93,8 @@ export function fromGeoJSON(text: string) {
         color: typeof p.color === 'string' ? p.color : CATEGORIES[category].color,
         radius: Number(p.radius) || undefined,
         unitId: typeof p.unitId === 'string' ? p.unitId : undefined,
+        width: Number(p.width) || undefined,
+        marking: typeof p.marking === 'string' ? p.marking : undefined,
       }
       if (isDrawings([drawing])) drawings.push(drawing)
       else skipped++

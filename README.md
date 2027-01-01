@@ -25,6 +25,7 @@ npm run dev
 - [x] Faza 12: odtwarzanie, eksport GeoJSON/KML/CoT, backup (bez grafu powiązań)
 - [x] Faza 13: karta rannego, tablica medyka, ekwipunek
 - [x] Faza 14: logistyka, pogoda i astronomia
+- [x] Faza 15 (częściowo): ewidencja pól minowych, UXO i przejść (bez kalkulatora CBRN)
 
 ## Build produkcyjny
 

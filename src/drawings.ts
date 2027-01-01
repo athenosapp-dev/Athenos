@@ -1,10 +1,14 @@
 export const CATEGORIES = {
   zone: { label: 'Strefa operacyjna', kind: 'polygon', color: '#3B82F6', dash: '', fill: 0.15 },
   nfz: { label: 'Strefa zakazana (NFZ)', kind: 'polygon', color: '#EF4444', dash: '10 6', fill: 0.2 },
-  minefield: { label: 'Pole minowe', kind: 'polygon', color: '#EAB308', dash: '2 6', fill: 0.3 },
+  minefield: { label: 'Pole minowe (nieokreślone)', kind: 'polygon', color: '#EAB308', dash: '2 6', fill: 0.3 },
+  minefieldOwn: { label: 'Pole minowe własne', kind: 'polygon', color: '#3B82F6', dash: '2 6', fill: 0.3 },
+  minefieldEnemy: { label: 'Pole minowe przeciwnika', kind: 'polygon', color: '#EF4444', dash: '2 6', fill: 0.3 },
+  uxo: { label: 'Strefa UXO (niewybuchy)', kind: 'polygon', color: '#F97316', dash: '4 4', fill: 0.35 },
   phase: { label: 'Linia fazowa (PL)', kind: 'line', color: '#C08A2E', dash: '12 6', fill: 0 },
   route: { label: 'Trasa marszu', kind: 'line', color: '#22C55E', dash: '', fill: 0 },
   boundary: { label: 'Granica sektora', kind: 'line', color: '#E2E8F0', dash: '16 6 2 6', fill: 0 },
+  corridor: { label: 'Bezpieczne przejście', kind: 'line', color: '#FFFFFF', dash: '3 8', fill: 0 },
   axis: { label: 'Oś natarcia', kind: 'arrow', color: '#3B82F6', dash: '', fill: 0 },
   ring: { label: 'Okrąg zasięgu', kind: 'ring', color: '#C08A2E', dash: '6 6', fill: 0.05 },
 } as const
@@ -24,7 +28,11 @@ export interface Drawing {
   points: Point[]
   radius?: number
   unitId?: string
+  width?: number
+  marking?: string
 }
+
+export const HAZARDS: Category[] = ['nfz', 'minefield', 'minefieldOwn', 'minefieldEnemy', 'uxo']
 
 export const isDrawings = (value: unknown): value is Drawing[] =>
   Array.isArray(value) &&
