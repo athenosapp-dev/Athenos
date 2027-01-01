@@ -10,6 +10,7 @@ import MetAstroView from './features/metAstro/MetAstroView'
 import WindCompass from './features/metAstro/WindCompass'
 import OperationsView from './features/operations/OperationsView'
 import ReportsView from './features/reports/ReportsView'
+import EvacPanel from './features/soldierStatus/EvacPanel'
 import SoldiersView from './features/soldierStatus/SoldiersView'
 import SupportView from './features/support/SupportView'
 import SyncPanel from './features/sync/SyncPanel'
@@ -50,7 +51,10 @@ export default function App() {
               <SyncPanel />
             </>
           ) : module.id === 'soldiers' ? (
-            <SoldiersView />
+            <>
+              <SoldiersView />
+              <EvacPanel />
+            </>
           ) : module.id === 'logistics' ? (
             <LogisticsView />
           ) : module.id === 'weather' ? (

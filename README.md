@@ -28,6 +28,7 @@ npm run dev
 - [x] Faza 15 (częściowo): ewidencja pól minowych, UXO i przejść (bez kalkulatora CBRN)
 - [x] Faza 16 (częściowo): sieci radiowe, zakłócenia, korytarze dronów i ROZ (bez sektorów ognia)
 - [x] Faza 18 (częściowo): synchronizacja zespołu paczkami różnicowymi
+- [x] Faza 26: MIST, punkty CCP/HLZ i przekazanie do MEDEVAC
 - [x] Testy obliczeń (`npm test`) i szyfrowanie backupu (AES-GCM)
 
 ## Build produkcyjny

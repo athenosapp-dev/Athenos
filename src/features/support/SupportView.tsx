@@ -7,12 +7,13 @@ import { FIELDS, isRequests, KINDS, missing, STATUSES, toRadio, type SupportRequ
 type Kind = keyof typeof KINDS
 
 interface Prefill {
+  kind?: Kind
   lat: number
   lng: number
   fields: Record<string, string>
 }
 
-// Zapotrzebowanie przekazane z modułu logistyki
+// Wezwanie przygotowane w logistyce lub w karcie rannego
 function readPrefill(): Prefill | null {
   try {
     const value = JSON.parse(sessionStorage.getItem('athenos_resupply_prefill') ?? 'null')
@@ -27,7 +28,7 @@ const button = 'rounded border border-navy px-3 py-2 text-sm'
 export default function SupportView() {
   const [requests, setRequests] = useLocalStorage<SupportRequest[]>('athenos_support_v1', [], isRequests)
   const [prefill] = useState(readPrefill)
-  const [kind, setKind] = useState<Kind>(prefill ? 'resupply' : 'medevac')
+  const [kind, setKind] = useState<Kind>(prefill ? (prefill.kind === 'medevac' ? 'medevac' : 'resupply') : 'medevac')
   const [fields, setFields] = useState<Record<string, string>>(prefill?.fields ?? {})
   const [at, setAt] = useState<{ lat: number; lng: number } | null>(prefill ? { lat: prefill.lat, lng: prefill.lng } : null)
 
