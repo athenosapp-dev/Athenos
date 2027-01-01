@@ -1,6 +1,7 @@
 import { useState, type ChangeEvent } from 'react'
 import type { Drawing } from '../../drawings'
 import type { UnitMarker } from '../../types'
+import { decryptText, encryptText, isEncrypted } from '../../utils/crypto'
 import { createBackup, fromGeoJSON, restoreBackup, toCoT, toGeoJSON, toKML } from '../../utils/exporters'
 import { download } from '../operations/export'
 
@@ -19,15 +20,16 @@ const merge = <T extends { id: string }>(old: T[], next: T[]) => [...old.filter(
 
 export default function DataView() {
   const [message, setMessage] = useState('')
+  const [password, setPassword] = useState('')
   const units = () => read<UnitMarker>('athenos_units_v1')
   const drawings = () => read<Drawing>('athenos_drawings_v1')
 
-  const pick = (handle: (text: string) => void) => async (event: ChangeEvent<HTMLInputElement>) => {
+  const pick = (handle: (text: string) => void | Promise<void>) => async (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0]
     event.target.value = ''
     if (!file) return
     try {
-      handle(await file.text())
+      await handle(await file.text())
     } catch (error) {
       setMessage(`Import nieudany: ${error instanceof Error ? error.message : 'nieznany błąd'}`)
     }
@@ -40,7 +42,20 @@ export default function DataView() {
     setMessage(`Zaimportowano: ${result.units.length} jednostek, ${result.drawings.length} rysunków, pominięto ${result.skipped}`)
   }
 
-  const restore = (text: string) => {
+  const exportBackup = async () => {
+    if (password && password.length < 8) return setMessage('Hasło musi mieć co najmniej 8 znaków')
+    if (!password && !window.confirm('Zapisać backup BEZ szyfrowania?')) return
+    const backup = createBackup()
+    download(password ? 'athenos-backup-szyfrowany.json' : 'athenos-backup.json', password ? await encryptText(backup, password) : backup, 'application/json')
+    setMessage(password ? 'Zapisano zaszyfrowany backup' : 'Zapisano backup bez szyfrowania')
+  }
+
+  const restore = async (file: string) => {
+    let text = file
+    if (isEncrypted(file)) {
+      if (!password) throw new Error('Wpisz hasło i wybierz plik ponownie')
+      text = await decryptText(file, password)
+    }
     if (!window.confirm('Import zastąpi wszystkie obecne dane. Kontynuować?')) return
     restoreBackup(text)
     location.reload()
@@ -62,13 +77,17 @@ export default function DataView() {
       </section>
       <section className="space-y-2 rounded border border-navy p-3">
         <h2 className="font-semibold">Pełny backup</h2>
-        <button type="button" className={button} onClick={() => download('athenos-backup.json', createBackup(), 'application/json')}>Eksportuj całą bazę ATHENOS (.json)</button>
+        <label className="block text-sm">
+          Hasło backupu (min. 8 znaków, nie da się go odzyskać)
+          <input type="password" autoComplete="new-password" className="mt-1 w-full rounded border border-navy bg-base p-2" value={password} onChange={(e) => setPassword(e.target.value)} />
+        </label>
+        <button type="button" className={button} onClick={() => void exportBackup()}>Eksportuj całą bazę ATHENOS (.json)</button>
         <label className="block text-sm">
           Importuj backup
           <input type="file" accept=".json" className="mt-1 block" onChange={pick(restore)} />
         </label>
       </section>
-      <p className="text-xs text-warning">Pliki nie są szyfrowane. Przechowuj je tak jak dane, które zawierają.</p>
+      <p className="text-xs text-warning">Szyfrowany może być tylko backup. GeoJSON, KML, CoT i dane w przeglądarce nie są szyfrowane.</p>
       <p role="status" className="text-sm">{message}</p>
     </div>
   )
