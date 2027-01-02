@@ -5,6 +5,7 @@ import AcademyView from './features/academy/AcademyView'
 import CommsView from './features/comms/CommsView'
 import DataView from './features/data/DataView'
 import FortificationsView from './features/fortifications/FortificationsView'
+import LockForm from './features/lock/LockForm'
 import ForecastPanel from './features/logistics/ForecastPanel'
 import LogisticsView from './features/logistics/LogisticsView'
 import MetAstroView from './features/metAstro/MetAstroView'
@@ -88,7 +89,10 @@ function Shell({ session }: { session: Session }) {
           ) : module.id === 'comms' ? (
             <CommsView />
           ) : module.id === 'settings' ? (
-            <SettingsView session={session} side={side} onSide={setSide} />
+            <>
+              <SettingsView session={session} side={side} onSide={setSide} />
+              {session.mode === 'live' && <LockForm locked={false} />}
+            </>
           ) : (
             <AcademyView />
           )}
