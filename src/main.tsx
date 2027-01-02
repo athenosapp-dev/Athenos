@@ -2,6 +2,7 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import App from './App'
 import LockForm from './features/lock/LockForm'
+import Scenarios from './features/scenarios/Scenarios'
 import './install'
 import { applyDemoStorage } from './store'
 import './index.css'
@@ -20,7 +21,9 @@ createRoot(document.getElementById('root')!).render(
       <LockForm locked />
     ) : (
       <ThemeModeProvider>
-        <App />
+        <Scenarios>
+          <App />
+        </Scenarios>
       </ThemeModeProvider>
     )}
   </StrictMode>,
