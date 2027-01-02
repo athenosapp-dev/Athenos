@@ -10,6 +10,7 @@ import ForecastPanel from './features/logistics/ForecastPanel'
 import LogisticsView from './features/logistics/LogisticsView'
 import MetAstroView from './features/metAstro/MetAstroView'
 import WindCompass from './features/metAstro/WindCompass'
+import OperationArea from './features/operations/OperationArea'
 import OperationsView from './features/operations/OperationsView'
 import { ProfileView, unitLabel, UnitView } from './features/profile/ProfileViews'
 import ReportsView from './features/reports/ReportsView'
@@ -24,14 +25,41 @@ import { MIN_LEVEL, MODULES } from './modules'
 import { getSession, ROLES, type Session } from './store'
 import MapView from './views/MapView'
 
-const available = (session: Session) =>
-  MODULES.filter((m) => session.mode === 'live' || MIN_LEVEL[m.id] <= ROLES[session.role].level)
+const allowed = (session: Session, id: keyof typeof MIN_LEVEL) => session.mode === 'live' || MIN_LEVEL[id] <= ROLES[session.role].level
+
+// Okopy są teraz częścią mapy, nie osobną zakładką
+const available = (session: Session) => MODULES.filter((m) => m.id !== 'engineering' && allowed(session, m.id))
 
 const readSide = (): Side => (localStorage.getItem('athenos_side_v1') === 'right' ? 'right' : 'left')
 
 export default function App() {
   const [session, setSession] = useState(getSession)
   return session ? <Shell session={session} /> : <StartScreen onStart={setSession} />
+}
+
+function MapScreen({ trenches }: { trenches: boolean }) {
+  const [tool, setTool] = useState<'map' | 'trench'>('map')
+  return (
+    <div className="flex h-full flex-col">
+      {trenches && (
+        <div className="flex shrink-0 gap-1 border-b border-navy bg-panel p-1 text-sm">
+          {([['map', 'Mapa'], ['trench', 'Okopy']] as const).map(([id, label]) => (
+            <button key={id} type="button" aria-pressed={tool === id} onClick={() => setTool(id)} className={`flex-1 rounded p-2 ${tool === id ? 'bg-navy' : 'text-slate-400'}`}>{label}</button>
+          ))}
+        </div>
+      )}
+      <div className="relative min-h-0 flex-1 overflow-auto">
+        {tool === 'map' ? (
+          <>
+            <WindCompass />
+            <MapView />
+          </>
+        ) : (
+          <FortificationsView />
+        )}
+      </div>
+    </div>
+  )
 }
 
 function Shell({ session }: { session: Session }) {
@@ -58,15 +86,17 @@ function Shell({ session }: { session: Session }) {
       <div className="flex min-h-0 flex-1">
         <Sidebar modules={modules} active={module.id} side={side} />
         <main className="relative min-w-0 flex-1 overflow-auto">
-          {module.id === 'map' && <WindCompass />}
           {module.id === 'map' ? (
-            <MapView />
+            <MapScreen trenches={allowed(session, 'engineering')} />
           ) : module.id === 'profile' ? (
             <ProfileView />
           ) : module.id === 'unit' ? (
             <UnitView role={role} onChange={() => setVersion((v) => v + 1)} />
           ) : module.id === 'operations' ? (
-            <OperationsView />
+            <>
+              <OperationArea />
+              <OperationsView />
+            </>
           ) : module.id === 'reports' ? (
             <>
               <ReportsView />
@@ -74,8 +104,6 @@ function Shell({ session }: { session: Session }) {
             </>
           ) : module.id === 'support' ? (
             <SupportView />
-          ) : module.id === 'engineering' ? (
-            <FortificationsView />
           ) : module.id === 'data' ? (
             <>
               <DataView />

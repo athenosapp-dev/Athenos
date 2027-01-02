@@ -1,5 +1,6 @@
 import L from 'leaflet'
 import { useEffect } from 'react'
+import { withTraverses } from '../fortifications/trenchMath'
 import { isRequests, KINDS } from './model'
 
 const SIGNS = { medevac: ['✚', '#EF4444'], qrf: ['!', '#EAB308'], resupply: ['▣', '#22C55E'] }
@@ -31,6 +32,18 @@ export function useSupportLayer(map: L.Map | null) {
       }
     } catch {
       // Uszkodzony zapis: mapa działa dalej bez znaczników wezwań
+    }
+    try {
+      // Zapisane projekty okopów widoczne na głównej mapie
+      const projects = JSON.parse(localStorage.getItem('athenos_fortifications_v1') ?? '[]')
+      for (const p of projects) {
+        if (p.points.length < 2) continue
+        const label = document.createElement('span')
+        label.textContent = `Okop: ${p.name}`
+        L.polyline(withTraverses(p.points, p.straight, p.width, p.angle), { color: '#C2A878', weight: 4 }).bindTooltip(label).addTo(group)
+      }
+    } catch {
+      // Uszkodzony zapis: pomijamy okopy
     }
     return () => {
       group.remove()

@@ -1,5 +1,6 @@
 export const CATEGORIES = {
   zone: { label: 'Strefa operacyjna', kind: 'polygon', color: '#3B82F6', dash: '', fill: 0.15 },
+  aoo: { label: 'Obszar operacji', kind: 'polygon', color: '#E2E8F0', dash: '14 8', fill: 0.05 },
   nfz: { label: 'Strefa zakazana (NFZ)', kind: 'polygon', color: '#EF4444', dash: '10 6', fill: 0.2 },
   minefield: { label: 'Pole minowe (nieokreślone)', kind: 'polygon', color: '#EAB308', dash: '2 6', fill: 0.3 },
   minefieldOwn: { label: 'Pole minowe własne', kind: 'polygon', color: '#3B82F6', dash: '2 6', fill: 0.3 },
