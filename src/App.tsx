@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import Sidebar from './components/Sidebar'
+import EditGate from './components/EditGate'
+import Sidebar, { type NavPosition } from './components/Sidebar'
 import TopBar from './components/TopBar'
 import AcademyView from './features/academy/AcademyView'
 import CommsView from './features/comms/CommsView'
@@ -32,6 +33,11 @@ const allowed = (session: Session, id: keyof typeof MIN_LEVEL) => session.mode =
 const available = (session: Session) => MODULES.filter((m) => m.id !== 'engineering' && allowed(session, m.id))
 
 const readSide = (): Side => (localStorage.getItem('athenos_side_v1') === 'right' ? 'right' : 'left')
+
+const readPosition = (): NavPosition => {
+  const value = localStorage.getItem('athenos_navpos_v1')
+  return value === 'top' || value === 'bottom' ? value : 'side'
+}
 
 export default function App() {
   const [session, setSession] = useState(getSession)
@@ -71,10 +77,15 @@ function Shell({ session }: { session: Session }) {
   const fromHash = () => modules.find((m) => `#${m.id}` === location.hash) ?? modules[0]
   const [module, setModule] = useState(fromHash)
   const [side, setSide] = useState(readSide)
+  const [position, setPosition] = useState(readPosition)
 
   useEffect(() => {
     localStorage.setItem('athenos_side_v1', side)
   }, [side])
+
+  useEffect(() => {
+    localStorage.setItem('athenos_navpos_v1', position)
+  }, [position])
 
   useEffect(() => {
     const onChange = () => setModule(fromHash())
@@ -85,9 +96,9 @@ function Shell({ session }: { session: Session }) {
   return (
     <div className="flex h-full flex-col">
       <TopBar demo={session.mode === 'demo' ? ROLES[session.role].label : null} />
-      <div className="flex min-h-0 flex-1">
-        <Sidebar modules={modules} active={module.id} side={side} />
-        <main className="relative min-w-0 flex-1 overflow-auto">
+      <div className={`flex min-h-0 flex-1 ${position === 'top' ? 'flex-col' : position === 'bottom' ? 'flex-col-reverse' : 'flex-row'}`}>
+        <Sidebar modules={modules} active={module.id} side={side} position={position} />
+        <main className="relative min-h-0 min-w-0 flex-1 overflow-auto">
           {module.id === 'map' ? (
             <MapScreen trenches={allowed(session, 'engineering')} sim={session.mode === 'demo' && ROLES[session.role].level >= 2} />
           ) : module.id === 'profile' ? (
@@ -95,10 +106,10 @@ function Shell({ session }: { session: Session }) {
           ) : module.id === 'unit' ? (
             <UnitView role={role} onChange={() => setVersion((v) => v + 1)} />
           ) : module.id === 'operations' ? (
-            <>
+            <EditGate key="operations">
               <OperationArea />
               <OperationsView />
-            </>
+            </EditGate>
           ) : module.id === 'reports' ? (
             <>
               <ReportsView />
@@ -112,22 +123,32 @@ function Shell({ session }: { session: Session }) {
               <SyncPanel />
             </>
           ) : module.id === 'soldiers' ? (
-            <>
+            <EditGate key="soldiers">
               <SoldiersView />
               <EvacPanel />
-            </>
+            </EditGate>
           ) : module.id === 'logistics' ? (
-            <>
+            <EditGate key="logistics">
               <LogisticsView />
               <ForecastPanel />
-            </>
+            </EditGate>
           ) : module.id === 'weather' ? (
             <MetAstroView />
           ) : module.id === 'comms' ? (
-            <CommsView />
+            <EditGate key="comms">
+              <CommsView />
+            </EditGate>
           ) : module.id === 'settings' ? (
             <>
               <SettingsView session={session} side={side} onSide={setSide} />
+              <label className="mx-auto block max-w-sm p-4 text-sm">
+                Położenie paska nawigacji
+                <select value={position} onChange={(e) => setPosition(e.target.value as NavPosition)} className="mt-1 w-full rounded border border-navy bg-panel p-2">
+                  <option value="side">Z boku</option>
+                  <option value="top">Na górze</option>
+                  <option value="bottom">Na dole</option>
+                </select>
+              </label>
               {session.mode === 'live' && <LockForm locked={false} />}
             </>
           ) : (
