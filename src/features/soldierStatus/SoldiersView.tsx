@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { useLocalStorage } from '../../hooks/useLocalStorage'
 import type { UnitMarker } from '../../types'
 import BodyMap from './BodyMap'
-import { BLOOD, COUNTERS, IFAK, INJURIES, isSoldiers, newSoldier, severity, shortages, SLOTS, SLOT_STATUS, ZONES, type Injury, type Soldier, type Zone } from './model'
+import { BLOOD, COUNTERS, IFAK, INJURIES, isSoldiers, newSoldier, severity, SEX, shortages, SLOTS, SLOT_STATUS, ZONES, type Injury, type Sex, type Soldier, type Zone } from './model'
 
 const TABS = { medical: 'Stan medyczny', board: 'Tablica medyka', loadout: 'Ekwipunek' } as const
 const field = 'mt-1 w-full min-w-0 rounded border border-navy bg-base p-2 text-sm'
@@ -42,8 +42,8 @@ export default function SoldiersView() {
     setSoldiers((all) => all.map((s) => (s.id === selected ? { ...s, ...patch } : s)))
   }
 
-  const add = () => {
-    const next = newSoldier(soldiers.length + 1)
+  const add = (sex: Sex) => {
+    const next = newSoldier(soldiers.length + 1, sex)
     setSoldiers((all) => [...all, next])
     setSelected(next.id)
     if (tab === 'board') setTab('medical')
@@ -78,7 +78,7 @@ export default function SoldiersView() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-3 p-4">
-      <p className="text-xs text-warning">Tylko fikcyjne dane. Zapis jest niezaszyfrowany, a alerty nie są nigdzie wysyłane.</p>
+      <p className="text-xs text-warning">Tylko fikcyjne dane. Zapis jest niezaszyfrowany, dopóki nie użyjesz blokady, a alerty nie są nigdzie wysyłane.</p>
       <div className="flex flex-wrap gap-1 border-b border-navy">
         {Object.entries(TABS).map(([id, label]) => (
           <button key={id} type="button" aria-pressed={tab === id} onClick={() => setTab(id as keyof typeof TABS)} className={`rounded-t px-3 py-2 text-sm ${tab === id ? 'bg-navy' : 'text-slate-400'}`}>{label}</button>
@@ -91,7 +91,8 @@ export default function SoldiersView() {
             {soldiers.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
           </select>
         )}
-        <button type="button" className="rounded bg-navy px-3 py-2 text-sm" onClick={add}>Dodaj profil</button>
+        <button type="button" className="rounded bg-navy px-3 py-2 text-sm" onClick={() => add('m')}>Dodaj mężczyznę</button>
+        <button type="button" className="rounded bg-navy px-3 py-2 text-sm" onClick={() => add('f')}>Dodaj kobietę</button>
         {tab === 'board' && (
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={onlyWounded} onChange={(e) => setOnlyWounded(e.target.checked)} /> Tylko ranni
@@ -103,7 +104,7 @@ export default function SoldiersView() {
       {tab === 'board' &&
         board.map((s) => (
           <button key={s.id} type="button" onClick={() => { setSelected(s.id); setTab('medical') }} className="flex w-full items-center gap-3 rounded border border-navy bg-panel p-3 text-left text-sm">
-            <BodyMap injuries={s.injuries} className="h-20 w-10 shrink-0" />
+            <BodyMap injuries={s.injuries} sex={s.sex} className="h-24 w-20 shrink-0" />
             <span className="rounded border-2 border-hostile px-2 py-1 text-lg font-bold">{s.blood}</span>
             <span className="min-w-0 flex-1">
               <span className="block font-semibold">{s.name}</span>
@@ -118,20 +119,30 @@ export default function SoldiersView() {
 
       {soldier && tab === 'medical' && (
         <div className="flex flex-col gap-4 sm:flex-row">
-          <div className="sm:w-48">
-            <BodyMap injuries={soldier.injuries} onPick={cycle} className="mx-auto h-96" />
-            <p className="text-center text-xs text-slate-400">Klikaj strefę, aby zmienić stan. Widok od przodu.</p>
+          <div className="sm:w-80">
+            <BodyMap injuries={soldier.injuries} sex={soldier.sex} onPick={cycle} className="mx-auto w-full max-w-sm" />
+            <p className="text-center text-xs text-slate-400">Dotknij części ciała, aby zmienić stan.</p>
           </div>
           <div className="flex-1 space-y-2">
+            {(Object.keys(ZONES) as Zone[]).filter((z) => (soldier.injuries[z] ?? 'ok') !== 'ok').map((zone) => (
+              <label key={zone} className="block text-xs">
+                {ZONES[zone]}
+                <select className={field} value={soldier.injuries[zone]} onChange={(e) => change({ injuries: { ...soldier.injuries, [zone]: e.target.value as Injury } })}>
+                  {Object.entries(INJURIES).map(([id, i]) => <option key={id} value={id}>{i.label}</option>)}
+                </select>
+              </label>
+            ))}
+            <select className={field} aria-label="Dodaj uraz" value="" onChange={(e) => change({ injuries: { ...soldier.injuries, [e.target.value]: 'minor' } })}>
+              <option value="">Dodaj uraz z listy…</option>
+              {Object.entries(ZONES).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+            </select>
             <div className="grid grid-cols-2 gap-2">
-              {Object.entries(ZONES).map(([zone, label]) => (
-                <label key={zone} className="block text-xs">
-                  {label}
-                  <select className={field} value={soldier.injuries[zone as Zone] ?? 'ok'} onChange={(e) => change({ injuries: { ...soldier.injuries, [zone]: e.target.value as Injury } })}>
-                    {Object.entries(INJURIES).map(([id, i]) => <option key={id} value={id}>{i.label}</option>)}
-                  </select>
-                </label>
-              ))}
+              <label className="block text-xs">
+                Płeć
+                <select className={field} value={soldier.sex ?? 'm'} onChange={(e) => change({ sex: e.target.value as Sex })}>
+                  {Object.entries(SEX).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
+                </select>
+              </label>
               <label className="block text-xs">
                 Grupa krwi
                 <select className={field} value={soldier.blood} onChange={(e) => change({ blood: e.target.value })}>

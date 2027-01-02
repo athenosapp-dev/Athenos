@@ -1,4 +1,10 @@
-export const ZONES = { head: 'Głowa', chest: 'Klatka piersiowa', stomach: 'Brzuch', leftArm: 'Lewa ręka', rightArm: 'Prawa ręka', leftLeg: 'Lewa noga', rightLeg: 'Prawa noga' } as const
+export const ZONES = {
+  head: 'Głowa', face: 'Twarz', neck: 'Szyja', chest: 'Klatka piersiowa', stomach: 'Brzuch', pelvis: 'Miednica / pachwina',
+  upperBack: 'Plecy górne', lowerBack: 'Plecy dolne / lędźwie', buttocks: 'Pośladki',
+  leftShoulder: 'Lewy bark', rightShoulder: 'Prawy bark', leftArm: 'Lewe ramię', rightArm: 'Prawe ramię', leftElbow: 'Lewy łokieć', rightElbow: 'Prawy łokieć',
+  leftForearm: 'Lewe przedramię', rightForearm: 'Prawe przedramię', leftHand: 'Lewa dłoń', rightHand: 'Prawa dłoń',
+  leftLeg: 'Lewe udo', rightLeg: 'Prawe udo', leftKnee: 'Lewe kolano', rightKnee: 'Prawe kolano', leftShin: 'Lewe podudzie', rightShin: 'Prawe podudzie', leftFoot: 'Lewa stopa', rightFoot: 'Prawa stopa',
+} as const
 export const INJURIES = {
   ok: { label: 'Zdrowy', color: '#22C55E', severity: 0 },
   minor: { label: 'Lekka rana', color: '#EAB308', severity: 1 },
@@ -6,6 +12,7 @@ export const INJURIES = {
   massive: { label: 'Masywne krwawienie / staza', color: '#EF4444', severity: 3 },
 } as const
 export const BLOOD = ['nieznana', '0+', '0-', 'A+', 'A-', 'B+', 'B-', 'AB+', 'AB-']
+export const SEX = { m: 'Mężczyzna', f: 'Kobieta' } as const
 export const SLOTS = { head: 'Głowa / hełm', vest: 'Kamizelka / płyty', primary: 'Broń główna', secondary: 'Broń boczna', backpack: 'Plecak', ifak: 'Apteczka IFAK', comms: 'Łączność / NVG' } as const
 export const SLOT_STATUS = { ok: 'Sprawny', damaged: 'Uszkodzony', missing: 'Brakuje' } as const
 export const COUNTERS = { magazines: 'Magazynki', water: 'Woda (l)', batteries: 'Baterie' } as const
@@ -13,10 +20,12 @@ export const IFAK = { tourniquet: 'Staza CAT', dressing: 'Opatrunek', gauze: 'Ga
 
 export type Zone = keyof typeof ZONES
 export type Injury = keyof typeof INJURIES
+export type Sex = keyof typeof SEX
 
 export interface Soldier {
   id: string
   name: string
+  sex?: Sex
   unitId: string
   blood: string
   allergies: string
@@ -30,8 +39,8 @@ export interface Soldier {
   ifak: string[]
 }
 
-export const newSoldier = (number: number): Soldier => ({
-  id: `${Date.now()}`, name: `Żołnierz ${number}`, unitId: '', blood: 'nieznana', allergies: '', notes: '', injuries: {},
+export const newSoldier = (number: number, sex: Sex = 'm'): Soldier => ({
+  id: `${Date.now()}`, name: `Żołnierz ${number}`, sex, unitId: '', blood: 'nieznana', allergies: '', notes: '', injuries: {},
   tourniquetAt: '', alertAt: '', alertMgrs: '',
   slots: Object.fromEntries(Object.keys(SLOTS).map((k) => [k, { item: '', weight: 0, status: 'ok' as const }])),
   counters: { magazines: { current: 7, max: 7 }, water: { current: 3, max: 3 }, batteries: { current: 4, max: 4 } },
