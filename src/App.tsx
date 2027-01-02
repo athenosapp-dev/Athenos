@@ -14,6 +14,7 @@ import OperationArea from './features/operations/OperationArea'
 import OperationsView from './features/operations/OperationsView'
 import { ProfileView, unitLabel, UnitView } from './features/profile/ProfileViews'
 import ReportsView from './features/reports/ReportsView'
+import SimPanel from './features/simulation/SimPanel'
 import EvacPanel from './features/soldierStatus/EvacPanel'
 import SoldiersView from './features/soldierStatus/SoldiersView'
 import SupportView from './features/support/SupportView'
@@ -37,7 +38,7 @@ export default function App() {
   return session ? <Shell session={session} /> : <StartScreen onStart={setSession} />
 }
 
-function MapScreen({ trenches }: { trenches: boolean }) {
+function MapScreen({ trenches, sim }: { trenches: boolean; sim: boolean }) {
   const [tool, setTool] = useState<'map' | 'trench'>('map')
   return (
     <div className="flex h-full flex-col">
@@ -48,6 +49,7 @@ function MapScreen({ trenches }: { trenches: boolean }) {
           ))}
         </div>
       )}
+      {sim && tool === 'map' && <SimPanel />}
       <div className="relative min-h-0 flex-1 overflow-auto">
         {tool === 'map' ? (
           <>
@@ -87,7 +89,7 @@ function Shell({ session }: { session: Session }) {
         <Sidebar modules={modules} active={module.id} side={side} />
         <main className="relative min-w-0 flex-1 overflow-auto">
           {module.id === 'map' ? (
-            <MapScreen trenches={allowed(session, 'engineering')} />
+            <MapScreen trenches={allowed(session, 'engineering')} sim={session.mode === 'demo' && ROLES[session.role].level >= 2} />
           ) : module.id === 'profile' ? (
             <ProfileView />
           ) : module.id === 'unit' ? (
