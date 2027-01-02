@@ -28,7 +28,7 @@ export function buildMist(s: Soldier, input: Partial<MistInput>) {
 export function suggestLines(s: Soldier) {
   const list = injured(s)
   const urgent = Boolean(s.tourniquetAt) || list.some(([, i]) => i === 'massive')
-  const litter = list.some(([zone, i]) => zone.endsWith('Leg') || (i !== 'minor' && ['head', 'chest', 'stomach'].includes(zone)))
+  const litter = list.some(([zone, i]) => /(Leg|Knee|Shin|Foot)$/.test(zone) || (i !== 'minor' && ['head', 'face', 'neck', 'chest', 'stomach', 'pelvis', 'upperBack', 'lowerBack', 'buttocks'].includes(zone)))
   return {
     l3: `1 ${urgent ? 'A (pilny)' : list.some(([, i]) => i === 'fracture') ? 'C (priorytetowy)' : 'D (rutynowy)'} – sprawdź`,
     l5: `${litter ? 'L1' : 'A1'} – sprawdź`,
