@@ -11,21 +11,29 @@ export type Role = keyof typeof ROLES
 export type Session = { mode: 'live' } | { mode: 'demo'; role: Role }
 
 const SESSION = 'athenos_session'
+const REMEMBER = 'athenos_remember_v1'
 
 export function getSession(): Session | null {
   try {
     const value = JSON.parse(sessionStorage.getItem(SESSION) ?? 'null')
     if (value?.mode === 'live') return { mode: 'live' }
     if (value?.mode === 'demo' && value.role in ROLES) return { mode: 'demo', role: value.role }
+    // Po wybraniu Live ekran startowy jest pomijany
+    if (localStorage.getItem(REMEMBER) === 'live') return { mode: 'live' }
   } catch {
     // brak sesji: pokaż ekran startowy
   }
   return null
 }
 
-export const setSession = (session: Session) => sessionStorage.setItem(SESSION, JSON.stringify(session))
+export const setSession = (session: Session) => {
+  sessionStorage.setItem(SESSION, JSON.stringify(session))
+  if (session.mode === 'live') localStorage.setItem(REMEMBER, 'live')
+  else localStorage.removeItem(REMEMBER)
+}
 
 export function endSession() {
+  if (getSession()?.mode === 'live') localStorage.removeItem(REMEMBER)
   sessionStorage.removeItem(SESSION)
   sessionStorage.removeItem('athenos_resupply_prefill')
   history.replaceState(null, '', location.pathname)
