@@ -11,6 +11,7 @@ import LogisticsView from './features/logistics/LogisticsView'
 import MetAstroView from './features/metAstro/MetAstroView'
 import WindCompass from './features/metAstro/WindCompass'
 import OperationsView from './features/operations/OperationsView'
+import { ProfileView, unitLabel, UnitView } from './features/profile/ProfileViews'
 import ReportsView from './features/reports/ReportsView'
 import EvacPanel from './features/soldierStatus/EvacPanel'
 import SoldiersView from './features/soldierStatus/SoldiersView'
@@ -34,7 +35,9 @@ export default function App() {
 }
 
 function Shell({ session }: { session: Session }) {
-  const modules = available(session)
+  const role = session.mode === 'demo' ? session.role : undefined
+  const [, setVersion] = useState(0)
+  const modules = available(session).map((m) => (m.id === 'unit' ? { ...m, label: unitLabel(role) } : m))
   const fromHash = () => modules.find((m) => `#${m.id}` === location.hash) ?? modules[0]
   const [module, setModule] = useState(fromHash)
   const [side, setSide] = useState(readSide)
@@ -58,6 +61,10 @@ function Shell({ session }: { session: Session }) {
           {module.id === 'map' && <WindCompass />}
           {module.id === 'map' ? (
             <MapView />
+          ) : module.id === 'profile' ? (
+            <ProfileView />
+          ) : module.id === 'unit' ? (
+            <UnitView role={role} onChange={() => setVersion((v) => v + 1)} />
           ) : module.id === 'operations' ? (
             <OperationsView />
           ) : module.id === 'reports' ? (
