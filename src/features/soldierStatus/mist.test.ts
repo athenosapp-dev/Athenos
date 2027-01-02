@@ -8,7 +8,7 @@ describe('MIST i MEDEVAC', () => {
   it('zawiera urazy, czas stazy i grupę krwi', () => {
     const text = buildMist(soldier, { mechanism: 'upadek' })
     expect(text).toContain('M: upadek')
-    expect(text).toContain('Lewa noga')
+    expect(text).toContain('Lewe udo')
     expect(text).toContain('10:15Z')
     expect(text).toContain('A+')
   })
